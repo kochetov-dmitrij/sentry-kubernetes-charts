@@ -2152,6 +2152,9 @@ nginx:
   #   create: false
   #   name: nginx
   metrics:
+    enabled: false
+    image:
+      repository: bitnamilegacy/nginx-exporter
     serviceMonitor: {}
 
 ingress:
@@ -2544,6 +2547,11 @@ kafka:
     ## if the load on the kafka controller increases, persistence.size must be increased
     # persistence:
     #   size: 8Gi
+  metrics:
+    enabled: false
+    jmx:
+      image:
+        repository: bitnamilegacy/jmx-exporter
   ## Use this to enable an extra service account
   # serviceAccount:
   #   create: false
@@ -2632,6 +2640,10 @@ redis:
   # serviceAccount:
   #   create: false
   #   name: sentry-redis
+  metrics:
+    enabled: false
+    image:
+      repository: bitnamilegacy/redis-exporter
 
 ## This value is only used when redis.enabled is set to false
 ##
@@ -2679,6 +2691,10 @@ postgresql:
   # primary:
   #   persistence:
   #     size: 8Gi
+  metrics:
+    enabled: false
+    image:
+      repository: bitnamilegacy/postgres-exporter
 
 ## This value is only used when postgresql.enabled is set to false
 ## Set either externalPostgresql.password or externalPostgresql.existingSecret to configure password
@@ -2794,6 +2810,10 @@ memcached:
   extraEnvVarsCM: "sentry-memcached"
   nodeSelector: {}
   # tolerations: []
+  metrics:
+    enabled: false
+    image:
+      repository: bitnamilegacy/memcached-exporter
 
 ## Prometheus Exporter / Metrics
 ##
@@ -2886,7 +2906,7 @@ pgbouncer:
     user: ''
     password: ''
   image:
-    repository: "bitnami/pgbouncer"
+    repository: "bitnamilegacy/pgbouncer"
     tag: "1.23.1-debian-12-r5"
     pullPolicy: IfNotPresent
   replicas: 2
